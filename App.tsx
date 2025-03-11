@@ -7,7 +7,7 @@ const App = () => {
     <View style={styles.container}>
        {/* <Image source={require('./assets/images/Biglogo.png') } style={styles.mainlogo}/> */}
       //Signup Screen//
-      {/* <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
+      <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
       <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
       <View style={styles.inputContainer}>
           <Image source={require('./assets/images/phonecall.png')} style={styles.icon} />
@@ -25,7 +25,7 @@ const App = () => {
       <Text style={styles.subText}>
         Already have an Account?
         <Text style={styles.linktext}>Sign in</Text>
-      </Text> */}
+      </Text>
       //OTP Screen//
       {/*<Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
       <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
