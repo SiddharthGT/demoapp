@@ -1,125 +1,134 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, TextInput, TouchableOpacity } from 'react-native';
-import fonts from './assets/images/fonts';
-import theme from './assets/images/theme';
+import AppNavigator from './src/navigation/AppNavigator';
+import { View, Text, Image, TouchableOpacity, TextInput, StyleSheet } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 const App = () => {
   return (
-    <View style={styles.container}>
-       {/* <Image source={require('./assets/images/Biglogo.png') } style={styles.mainlogo}/> */}
-      //Signup Screen//
-      <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
-      <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
-      <View style={styles.inputContainer}>
-          <Image source={require('./assets/images/phonecall.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={12}
-              placeholder="+91 1234567890"
-              keyboardType="phone-pad"
-              placeholderTextColor="#888"
-            />
-      </View>
-      <TouchableOpacity style={styles.SendOTP}>
-          <Text style={styles.buttonText}>Send OTP</Text>
-        </TouchableOpacity>
-      <Text style={styles.subText}>
-        Already have an Account?
-        <Text style={styles.linktext}>Sign in</Text>
-      </Text>
-      //OTP Screen//
-      {/*<Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
-      <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
-      <View style={styles.inputContainer}>
-          <Image source={require('./assets/images/phonecall.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={4}
-              placeholder="Enter the 4 didgit OTP"
-              keyboardType="phone-pad"
-              placeholderTextColor="#888"
-            />
-      </View>
-      <Text style={styles.otptext}>Resend OTP</Text>
-      <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Login</Text>
-      </TouchableOpacity>
-      <Text style={styles.subText}>
-        Already have an Account?
-        <Text style={styles.linktext}>Sign in</Text>
-      </Text>*/}
-      //UserInfo Screen//
-      {/*<Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
-      <View style={styles.inputContainer}>
-          <Image source={require('./assets/images/Profile.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={20}
-              placeholder="Full Name"
-              keyboardType="default"
-              placeholderTextColor="#888"
-            />
-      </View>
-      <View style={styles.inputContainer}>
-          <Image source={require('./assets/images/Profile.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={20}
-              placeholder="Full Name"
-              keyboardType="default"
-              placeholderTextColor="#888"
-            />
-      </View>
-      <View style={styles.inputpassword}>
-          <Image source={require('./assets/images/Lock.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={20}
-              placeholder="Your Password"
-              keyboardType="default"
-              placeholderTextColor="#888"
-            />
-            <Image source={require('./assets/images/hide.png')} style={styles.icon} />
-      </View>
-      <Text style={styles.otptext}>Forget Password?</Text>
-      <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>LOG IN</Text>
-      </TouchableOpacity>
-      <Text style={styles.subText}>
-        Can't have an Account?
-        <Text style={styles.linktext}>  Sign Up</Text>
-      </Text>*/}
-    //Login Screen//
-   {/* <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
-    <View style={styles.inputuser}>
-          <Image source={require('./assets/images/Mail.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={20}
-              placeholder="abc@email.com"
-              keyboardType="email-address"
-              placeholderTextColor="#888"
-            />
-      </View>
-      <View style={styles.inputContainer}>
-          <Image source={require('./assets/images/Lock.png')} style={styles.icon} />
-            <TextInput
-              style={styles.input}
-              maxLength={20}
-              placeholder="Your Password"
-              keyboardType="visible-password"
-              placeholderTextColor="#888"
-            />
-            <Image source={require('./assets/images/hide.png')} style={styles.icon} />
-      </View>
-      <Text style={styles.otptext}>Forget Password?</Text>
-      <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>LOG IN</Text>
-      </TouchableOpacity>
-      <Text style={styles.subText}>
-        Can't have an Account?
-        <Text style={styles.linktext}>  Sign Up</Text>
-      </Text> */}
-    </View>
+  //   <View style={styles.container}>
+  //     <AppNavigator/>
+  //     {/* //Home Screen//
+  //     <View style={{flexDirection:"row", gap:30}}>
+  //     <Icon name="home" size={30} color={"black"} />
+  //     <Image source={require('./assets/images/logo.png')} style={styles.logo}/>
+  //     </View> */}
+  //      {/* <Image source={require('./assets/images/Biglogo.png') } style={styles.mainlogo}/> */}
+  //     //Signup Screen//
+  //     {/* <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
+  //     <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
+  //     <View style={styles.inputContainer}>
+  //         <Image source={require('./assets/images/phonecall.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={12}
+  //             placeholder="+91 1234567890"
+  //             keyboardType="phone-pad"
+  //             placeholderTextColor="#888"
+  //           />
+  //     </View>
+  //     <TouchableOpacity style={styles.SendOTP}>
+  //         <Text style={styles.buttonText}>Send OTP</Text>
+  //       </TouchableOpacity>
+  //     <Text style={styles.subText}>
+  //       Already have an Account?
+  //       <Text style={styles.linktext}>Sign in</Text>
+  //     </Text> */}
+  //     //OTP Screen//
+  //     {/* <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
+  //     <Image source={require('./assets/images/Group.png')} style={styles.logo}/>
+  //     <View style={styles.inputContainer}>
+  //         <Image source={require('./assets/images/phonecall.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={4}
+  //             placeholder="Enter the 4 didgit OTP"
+  //             keyboardType="phone-pad"
+  //             placeholderTextColor="#888"
+  //           />
+  //     </View>
+  //     <Text style={styles.otptext}>Resend OTP</Text>
+  //     <TouchableOpacity style={styles.button}>
+  //         <Text style={styles.buttonText}>Login</Text>
+  //     </TouchableOpacity>
+  //     <Text style={styles.subText}>
+  //       Already have an Account?
+  //       <Text style={styles.linktext}>Sign in</Text>
+  //     </Text> */}
+  //     //UserInfo Screen//
+  //     {/*<Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
+  //     <View style={styles.inputContainer}>
+  //         <Image source={require('./assets/images/Profile.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={20}
+  //             placeholder="Full Name"
+  //             keyboardType="default"
+  //             placeholderTextColor="#888"
+  //           />
+  //     </View>
+  //     <View style={styles.inputContainer}>
+  //         <Image source={require('./assets/images/Profile.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={20}
+  //             placeholder="Full Name"
+  //             keyboardType="default"
+  //             placeholderTextColor="#888"
+  //           />
+  //     </View>
+  //     <View style={styles.inputpassword}>
+  //         <Image source={require('./assets/images/Lock.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={20}
+  //             placeholder="Your Password"
+  //             keyboardType="default"
+  //             placeholderTextColor="#888"
+  //           />
+  //           <Image source={require('./assets/images/hide.png')} style={styles.icon} />
+  //     </View>
+  //     <Text style={styles.otptext}>Forget Password?</Text>
+  //     <TouchableOpacity style={styles.button}>
+  //         <Text style={styles.buttonText}>LOG IN</Text>
+  //     </TouchableOpacity>
+  //     <Text style={styles.subText}>
+  //       Can't have an Account?
+  //       <Text style={styles.linktext}>  Sign Up</Text>
+  //     </Text>*/}
+  //   //Login Screen//
+  //  {/* <Image source={require('./assets/images/logo.png')} style={styles.biglogo}/>
+  //   <View style={styles.inputuser}>
+  //         <Image source={require('./assets/images/Mail.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={20}
+  //             placeholder="abc@email.com"
+  //             keyboardType="email-address"
+  //             placeholderTextColor="#888"
+  //           />
+  //     </View>
+  //     <View style={styles.inputContainer}>
+  //         <Image source={require('./assets/images/Lock.png')} style={styles.icon} />
+  //           <TextInput
+  //             style={styles.input}
+  //             maxLength={20}
+  //             placeholder="Your Password"
+  //             keyboardType="visible-password"
+  //             placeholderTextColor="#888"
+  //           />
+  //           <Image source={require('./assets/images/hide.png')} style={styles.icon} />
+  //     </View>
+  //     <Text style={styles.otptext}>Forget Password?</Text>
+  //     <TouchableOpacity style={styles.button}>
+  //         <Text style={styles.buttonText}>LOG IN</Text>
+  //     </TouchableOpacity>
+  //     <Text style={styles.subText}>
+  //       Can't have an Account?
+  //       <Text style={styles.linktext}>  Sign Up</Text>
+  //     </Text> */}
+      
+  //   </View>
+  <AppNavigator/>
   );
 };
 
@@ -242,7 +251,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 24,
     fontWeight: '300',
-    color: 'white',
+    color: 'black',
   },
   subText: {
     fontSize: 16,
