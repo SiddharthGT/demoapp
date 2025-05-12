@@ -7,10 +7,62 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import {useState} from 'react';
+import axios from 'axios';
 import {NavigationProp} from '@react-navigation/native';
 
 const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
+  const [ phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<{
+  phone_no?: string;
+  password?: string;
+}>({});
+  const validateInputs = () => {
+    const errors: {phone_no?: string; password?: string} = {};
+    if (!phone.trim()) errors.phone_no = 'Phone number is required.';
+    else if (phone.trim().length < 10)
+      errors.phone_no = 'Phone number must be at least 10 digits.';
+    if (!password.trim()) errors.password = 'Password is required.';
+    setValidationErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleLogin = async () => {
+    
+    if (!validateInputs()) return;
+    setIsLoading(true);
+    try {
+      const response = await axios.post(
+        'http://192.168.10.4:8000/login_password/',
+        {
+          phone_number: phone,
+          password: password,
+        },
+      );
+      if (response.status === 200) {
+        console.log('Login successful');
+        navigation.navigate('Home');
+        navigation.reset({
+          index: 0,
+          routes: [{name: 'Home'}],
+        });
+      }
+    }
+    catch (error: any) {
+      console.error('Login error:', error);
+      setError(
+        error.response?.status === 400
+          ? 'Invalid phone number or password.'
+          : 'Login failed. Please try again.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }
   return (
     <View style={styles.container}>
       <Image
@@ -18,33 +70,49 @@ const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
         style={styles.biglogo}
       />
       <View style={styles.inputContainer}>
-        <Image
-          source={require('../../assets/images/Mail.png')}
-          style={styles.icon}
-        />
+        <Icon name="local-phone" size={24} color="black" />
         <TextInput
           style={styles.input}
-          placeholder="abc@email.com"
-          keyboardType="email-address"
+          placeholder="Enter the Phone Number"
+          keyboardType="phone-pad"
           placeholderTextColor="#888"
+          maxLength={11}
+          value={phone}
+          onChangeText={text => {
+            setPhone(text);
+            setError('');
+          }}
         />
+
       </View>
+      {validationErrors?.phone_no && (
+        <Text style={{color: 'red', marginBottom: 10}}>
+          {validationErrors.phone_no}
+        </Text>
+      )}
       <View style={styles.inputContainer}>
-        <Image
-          source={require('../../assets/images/Lock.png')}
-          style={styles.icon}
-        />
+       <Icon name="lock" size={24} color="black" />
         <TextInput
           style={styles.input}
           placeholder="Your Password"
           secureTextEntry
           placeholderTextColor="#888"
+          value={password}
+          onChangeText={text => {
+            setPassword(text);
+            setError('');
+          }}
         />
       </View>
+      {validationErrors?.password && (
+        <Text style={{color: 'red', marginBottom: 10}}>
+          {validationErrors.password}
+        </Text>
+      )}
       <Text>Forgot Password?</Text>
       <TouchableOpacity
         style={styles.button}
-        onPress={() => navigation.navigate('Signup')}>
+        onPress={handleLogin}>
         <Text style={styles.buttonText}>LOG IN</Text>
       </TouchableOpacity>
       <Text style={styles.subText}>
@@ -92,7 +160,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 12,
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
     marginVertical: 10,
     width: 317,
     height: 56,

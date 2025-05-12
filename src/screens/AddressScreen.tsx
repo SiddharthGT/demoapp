@@ -3,8 +3,10 @@ import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
 import DropDownPicker from 'react-native-dropdown-picker';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import axios from "axios";
 
 const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
+    const { phone, name, email, dob } = navigation.getState().routes[navigation.getState().index].params as { phone: string; name: string; email: string; dob: string };
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState(null);
     const [items, setItems] = useState([
@@ -21,6 +23,45 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
         { label: "Amritsar", value: "Amritsar" }
     ]);
 
+    const [addressLine1, setAddressLine1] = useState('');
+    const [addressLine2, setAddressLine2] = useState('');
+    const [postalCode, setPostalCode] = useState('');
+    const [validationErrors, setValidationErrors] = useState<{ addressLine1?: string; addressLine2?: string; postalCode?: string }>({});
+    const validateInputs = () => {
+        const errors: { addressLine1?: string; addressLine2?: string; postalCode?: string } = {};
+        if (!addressLine1.trim()) errors.addressLine1 = 'Address Line 1 is required.';
+        if (!addressLine2.trim()) errors.addressLine2 = 'Address Line 2 is required.';
+        if (!postalCode.trim()) errors.postalCode = 'Postal Code is required.';
+        setValidationErrors(errors);
+        return Object.keys(errors).length === 0;
+    };
+    const handleAddress = async () => {
+        if (!validateInputs()) return;
+        try {
+            const response = await axios.post('http://192.168.10.4:8000/customer/profile/',{
+                phone_number: phone,
+                name: name,
+                email: email,
+                dob: dob,
+                address_line1: addressLine1,
+                address_line2: addressLine2,
+                postal_code: postalCode,
+                state: value,
+                city: value1,
+            })
+            if (response.status === 200) {
+                console.log('Address updated successfully');
+                navigation.navigate('Home');
+                navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Home' }],
+                });
+            }
+      } catch (error) {
+          console.error("Error updating profile:", error);
+      }
+      };
+
     return (
         <View style={styles.container}>
             <TouchableOpacity style={styles.arrowbtn} onPress={() => navigation.goBack()}>
@@ -31,10 +72,11 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                 We take your privacy seriously, your information is never shown to other users
             </Text>
 
+            <View>
             <Text style={styles.subtxt1}>
             <Icon name="gps-fixed" size={22} color="#213C67" /> Current Location
             </Text>
-            
+            </View>
             <Text style={styles.phonetxt2}>Enter Full Address</Text>
 
             <View style={styles.dropdownWrapper}>
@@ -50,7 +92,7 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                     dropDownContainerStyle={styles.dropdowncontainer}
                 />
             </View>
-
+            
             <View style={styles.dropdownWrapper1}>
                 <DropDownPicker
                     open={open1}
@@ -69,13 +111,17 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                 placeholder="Address Line 1"
                 style={styles.inputContainer}
                 keyboardType="default"
+                value={addressLine1}
+                onChangeText={setAddressLine1}
                 placeholderTextColor="#6B698E"
             />
+            {validationErrors.addressLine1 && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.addressLine1}</Text>}
             <View style={styles.inputContainer}>
             <Icon name="location-pin" size={22} color="#6B698E" />   
             <TextInput
                 placeholder="Address Line 2"
-                
+                value={addressLine2}
+                onChangeText={setAddressLine2}
                 keyboardType="default"
                 placeholderTextColor="#6B698E"
             />
@@ -84,13 +130,15 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
             <Icon name="location-pin" size={22} color="#6B698E" />
              <TextInput
                 placeholder="Postal Code"
-               
+                value={postalCode}
+                onChangeText={setPostalCode}
                 keyboardType="phone-pad"
                 maxLength={6}   
                 placeholderTextColor="#6B698E"
             />
+            {validationErrors.addressLine2 && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.addressLine2}</Text>}
             </View>
-            <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Home')}>
+            <TouchableOpacity style={styles.btn2} onPress={handleAddress}>
                             <Text style={styles.btntxt}>Next</Text>
                         </TouchableOpacity>
         </View>
@@ -159,8 +207,9 @@ const styles = StyleSheet.create({
         width: 320,
         height: 56,
         backgroundColor: "#FFFFFF",
-        borderWidth: 0,
-        elevation: 5,
+        borderWidth: 0.5,
+        // elevation: 3,
+        borderColor: "#A5A5A5",
         marginHorizontal: 40,
     },
     dropdowncontainer: {

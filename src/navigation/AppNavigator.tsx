@@ -12,13 +12,14 @@ import PhoneField from '../screens/PhoneField';
 import OTPscreen2 from '../screens/OTPscreen2';
 import InfoScreen from '../screens/InfoScreen';
 import AddressScreen from '../screens/AddressScreen';
+import LoanList from '../screens/LoanList';
 const Stack = createStackNavigator();
 
 const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-
+        <Stack.Screen name='LoanList' component={LoanList} />
         <Stack.Screen name='OnBoarding' component={OnBoarding} />
         <Stack.Screen name='OnBoarding2' component={OnBoarding2} />
         <Stack.Screen name='PhoneField' component={PhoneField} />
@@ -30,6 +31,8 @@ const AppNavigator = () => {
         <Stack.Screen name="OTP" component={OTPScreen} />
         <Stack.Screen name="UserInfo" component={UserInfoScreen} />
         <Stack.Screen name='Home' component={HomeScreen} />
+        
+
       </Stack.Navigator>
     </NavigationContainer>
   );

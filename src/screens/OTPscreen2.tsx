@@ -3,10 +3,11 @@ import { useState } from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
 import { CodeField, Cursor, useBlurOnFulfill, useClearByFocusCell } from 'react-native-confirmation-code-field';
-
+import axios from "axios";
 const CELL_COUNT = 4;
 
-const OTPscreen2 = ({ navigation }: { navigation: NavigationProp<any> }) => {
+const OTPScreen2: React.FC<{ navigation: any; route: any }> = ({ navigation, route }) => {
+  const { phone } = route.params;   
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({ value, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
@@ -14,6 +15,38 @@ const OTPscreen2 = ({ navigation }: { navigation: NavigationProp<any> }) => {
     setValue,
   });
   const [inputvalue, setInputValue] = useState('');
+  const [validationErrors, setValidationErrors] = useState<{ value?: string}>({});
+  const validateInputs = () => {
+    const errors: { value?: string } = {};
+  
+    if (!value.trim()) errors.value = 'OTP is required.';
+    else if (value.trim().length < 4)
+      errors.value = 'OTP must be at least 4 digits.';
+  
+    setValidationErrors(errors); // ✅ important
+    return Object.keys(errors).length === 0;
+  };
+
+  const sendOTP = async () => {
+    if (!validateInputs()) return;
+    try {
+      const response = await axios.post('http://192.168.10.4:8000/verify_otp/', {
+        phone_number: phone,
+        otp: value,
+      });
+      if(response.status === 200) {
+        console.log('OTP verified successfully');
+        navigation.navigate('Info');
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Info', params: { phone } }],
+        });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <View style={styles.container}>
       
@@ -45,7 +78,10 @@ const OTPscreen2 = ({ navigation }: { navigation: NavigationProp<any> }) => {
         />
 
       </View>
-      <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Info')}>
+      {validationErrors.value && (
+        <Text style={{color:"red", textAlign:"center"}}>{validationErrors.value}</Text>
+      )}
+      <TouchableOpacity style={styles.btn2} onPress={sendOTP}>
         <Text style={styles.btntxt}>Verify</Text>
       </TouchableOpacity>
 
@@ -211,4 +247,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default OTPscreen2;
+export default OTPScreen2;

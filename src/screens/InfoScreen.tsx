@@ -1,9 +1,40 @@
-import React from "react";
+import React,{useState} from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import axios from "axios";
 
-const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
+
+const InfoScreen: React.FC<{ navigation: any; route: any }> = ({ navigation, route }) => {
+  const { phone } = route.params;   
+    const [name, setname] = useState('');
+    const [email, setemail] = useState('');
+    const [dob, setdob] = useState('');
+    // const [validationErrors, setValidationErrors] = useState<{ phone_no?: string; email?: string, name?: string, dob?: string }>({});
+    //   const validateInputs = () => {
+    //     const errors: { phone?: string; dob?: string, name?: string, email?: string} = {};
+    //     if (!name.trim()) errors.name = 'Name is required.';
+    //      if (!(email?.trim?.() ?? '')) errors.email = 'Email is required.';
+    //     else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) errors.email = 'Invalid email address.';
+    //     if (!dob.trim()) errors.dob = 'Date of Birth is required.';
+    //     setValidationErrors(errors);
+    //     return Object.keys(errors).length === 0;
+    //   };
+
+    //   const handleProfile = async () => {
+    //     if (!validateInputs()) return;
+    //     try {
+    //         const response = await axios.post('http://192.168.10.4:8000/customer/profile/',{
+    //             phone_number: phone,
+    //             name: name,
+    //             email: email,
+    //             dob: dob,
+    //         })
+    //   } catch (error) {
+    //       console.error("Error updating profile:", error);
+    //   }
+    //   };
+
     return (
         <View style={styles.container}>
             <TouchableOpacity style={styles.arrowbtn}>
@@ -17,6 +48,8 @@ const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                     placeholder="Full Name"
                     keyboardType="default"
                     placeholderTextColor="#6B698E"
+                    value={name}
+                    onChangeText={setname}
                 />
             </View>
             <View style={styles.inputContainer1}>
@@ -25,6 +58,8 @@ const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                     placeholder="abc@gmail.com"
                     keyboardType="email-address"
                     placeholderTextColor="#6B698E"
+                    value={email}
+                    onChangeText={setemail}
                 />
             </View>
             <View style={styles.inputContainer1}>
@@ -33,9 +68,11 @@ const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                     placeholder="DD/MM/YYYY"
                     keyboardType="phone-pad"
                     placeholderTextColor="#6B698E"
+                    value={dob}
+                    onChangeText={setdob}
                 />
             </View>
-            <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Address')}>
+            <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Address', { phone },{name, email, dob})}>
                 <Text style={styles.btntxt}>Verify</Text>
             </TouchableOpacity>
 
@@ -47,7 +84,6 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#FFFFFF',
-        top: 30,
     },
     arrow: {
         width: 20,
@@ -88,7 +124,7 @@ const styles = StyleSheet.create({
         height: 56,
         backgroundColor: '#fff',
         marginHorizontal: 40,
-        marginTop: -120,
+        marginTop: -130,
     },
     inputContainer1: {
         flexDirection: 'row',
@@ -120,10 +156,10 @@ const styles = StyleSheet.create({
     },
     btntxt: {
         color: "#FFFFFF",
-        fontSize: 16,
+        fontSize: 18,
         fontWeight: 700,
         textAlign: 'center',
-        marginVertical: 10,
+        marginTop: 13,
         fontFamily: 'Lato',
     },
 });

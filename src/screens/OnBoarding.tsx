@@ -38,11 +38,11 @@ const styles = StyleSheet.create({
 
       text:{
         color: "#0B0A0A",
-        fontSize: 20,
+        fontSize: 24,
         fontWeight: 700,
-        width:294,
+        // width:294,
         height: 29,
-        marginVertical:30,
+        marginTop:30,
         textAlign: 'center',
         fontFamily:'Lato', 
       },
@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#0B0A0A",
         fontFamily:'Lato',
+        marginTop:10,
         marginBottom: 10,
       },
       button:{
