@@ -1,6 +1,7 @@
 import React from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
     return (
@@ -11,30 +12,30 @@ const InfoScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
             <Text style={styles.phonetxt1}>Personal Details</Text>
             <Text style={styles.subtxt}>Enter your details as they appear on your legal documents</Text>
             <View style={styles.inputContainer}>
-                <Image source={require('../../assets/images/Profile.png')} style={styles.icon} />
+            <Icon name="person" size={22} color="#6B698E" />
                 <TextInput
                     placeholder="Full Name"
                     keyboardType="default"
-
+                    placeholderTextColor="#6B698E"
                 />
             </View>
             <View style={styles.inputContainer1}>
-                <Image source={require('../../assets/images/Mail.png')} style={styles.icon} />
+            <Icon name="mail" size={22} color="#6B698E" />
                 <TextInput
                     placeholder="abc@gmail.com"
                     keyboardType="email-address"
-
+                    placeholderTextColor="#6B698E"
                 />
             </View>
             <View style={styles.inputContainer1}>
-                <Image source={require('../../assets/images/Vector2.png')} style={styles.icon} />
+            <Icon name="calendar-month" size={22} color="#6B698E" />
                 <TextInput
                     placeholder="DD/MM/YYYY"
                     keyboardType="phone-pad"
-
+                    placeholderTextColor="#6B698E"
                 />
             </View>
-            <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('')}>
+            <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Address')}>
                 <Text style={styles.btntxt}>Verify</Text>
             </TouchableOpacity>
 

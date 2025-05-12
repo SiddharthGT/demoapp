@@ -1,8 +1,12 @@
-import React from "react";
+import React,{useState} from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
+import axios from "axios";
 
 const PhoneField = ({ navigation }: { navigation: NavigationProp<any> }) => {
+  const [phone, stePhone] = useState('');
+  
+
     return(
         <View style={styles.container}>
             <TouchableOpacity style={styles.arrowbtn}>
@@ -22,14 +26,14 @@ const PhoneField = ({ navigation }: { navigation: NavigationProp<any> }) => {
                       placeholderTextColor="#888"
                       maxLength={11}
                     />
-                    <Image
+                    {/* <Image
                       source={require('../../assets/images/Vector.png')}
                       style={styles.icon}
-                    />
+                    /> */}
 
             </View>
-            <Text style={styles.smalltxt}>Helper text for status and guidance</Text>
-             <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('')}>
+            {/* <Text style={styles.smalltxt}>Helper text for status and guidance</Text> */}
+             <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('OTPscreen2')}>
                             <Text style={styles.btntxt}>Login</Text>    
             </TouchableOpacity>
 
@@ -41,7 +45,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#FFFFFF',
-        top: 30,
+        // top: 30,
       },
       arrow:{
         
@@ -85,20 +89,20 @@ const styles = StyleSheet.create({
         marginHorizontal: 40,
       },
       icon: {
-        width: 24,
+        width: 20,
         height: 24,
-        marginRight: 10,
+        // marginRight: 10,
         resizeMode: 'contain',
       },
       input: {
         flex: 1,
-        fontSize: 12,
+        fontSize: 14,
         color: '#000',
       },
       smalltxt:{
         fontSize: 12,
         fontWeight: 400,
-        width: 186,
+        width: 200,
         height:14,
         color:"#E71616",
         marginHorizontal:50,

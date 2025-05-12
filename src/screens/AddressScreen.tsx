@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput } from "react-native";
 import DropDownPicker from 'react-native-dropdown-picker';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
     const [open, setOpen] = useState(false);
@@ -31,7 +32,7 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
             </Text>
 
             <Text style={styles.subtxt1}>
-                <Image source={require('../../assets/images/location.png')} style={styles.icon1} /> Current Location
+            <Icon name="gps-fixed" size={22} color="#213C67" /> Current Location
             </Text>
             
             <Text style={styles.phonetxt2}>Enter Full Address</Text>
@@ -68,18 +69,27 @@ const AddressScreen = ({ navigation }: { navigation: NavigationProp<any> }) => {
                 placeholder="Address Line 1"
                 style={styles.inputContainer}
                 keyboardType="default"
+                placeholderTextColor="#6B698E"
             />
+            <View style={styles.inputContainer}>
+            <Icon name="location-pin" size={22} color="#6B698E" />   
             <TextInput
                 placeholder="Address Line 2"
-                style={styles.inputContainer}
+                
                 keyboardType="default"
+                placeholderTextColor="#6B698E"
             />
+            </View>
+            <View style={styles.inputContainer}>
+            <Icon name="location-pin" size={22} color="#6B698E" />
              <TextInput
                 placeholder="Postal Code"
-                style={styles.inputContainer}
+               
                 keyboardType="phone-pad"
                 maxLength={6}   
+                placeholderTextColor="#6B698E"
             />
+            </View>
             <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Home')}>
                             <Text style={styles.btntxt}>Next</Text>
                         </TouchableOpacity>
@@ -107,7 +117,7 @@ const styles = StyleSheet.create({
         fontWeight: "700",
         left: 40,
         color: "#213C67",
-        marginTop: 50,
+        marginTop: 10,
     },
     phonetxt2: {
         fontSize: 20,

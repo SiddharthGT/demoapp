@@ -10,7 +10,7 @@ const OnBoarding = ({ navigation }: { navigation: NavigationProp<any> }) => {
 
             <Text style={styles.text}>Convenient Personal  Loans</Text> 
             <Text style={styles.subtext}>Whether you’re employed or run your own business, our loans of up to ₦200,000 can help you meet your needs conveniently</Text> 
-            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Login')}>
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('PhoneField')}>
                 <Text style={styles.btntxt}>Register Now</Text>    
             </TouchableOpacity> 
             <TouchableOpacity style={styles.btn2} onPress={() => navigation.navigate('Login')}>
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
       },
       button:{
         width:320,
-        height: 48,
+        height: 55,
         backgroundColor:"#2BAAD8",
         borderRadius: 10,
         marginVertical: 10,
@@ -68,15 +68,17 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: 700,
         textAlign: 'center',
-        marginVertical: 10,
-        fontFamily:'Lato',
+        // marginVertical: 10,
+        // fontFamily:'Lato',
+        marginVertical:18
       },
       btn2:{
         width:320,
-        height: 48,
+        height: 55,
         backgroundColor:"#213C67",
         borderRadius: 10,
         marginVertical: 10,
+        alignContent:"center",
       },
 
 });
