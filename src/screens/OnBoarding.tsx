@@ -2,14 +2,14 @@ import React from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet } from "react-native";
 
-const OnBoarding = ({ navigation }: { navigation: NavigationProp<any> }) => {
+const OnBoarding2 = ({ navigation }: { navigation: NavigationProp<any> }) => {
     return(
         <View style={styles.container}>
-            <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
-            <Image source={require('../../assets/images/Group.png')} style={styles.logo}/>
+            <Image source={require('../../assets/images/datingapp.jpg')} style={styles.logo} />
+            <Image source={require('../../assets/images/logo1.png')} style={styles.logo}/>
 
-            <Text style={styles.text}>Convenient Personal  Loans</Text> 
-            <Text style={styles.subtext}>Whether you’re employed or run your own business, our loans of up to ₦200,000 can help you meet your needs conveniently</Text> 
+            <Text style={styles.text}>Welcome to My Dating app</Text> 
+            <Text style={styles.subtext}>Find your best soulmate here.</Text> 
             <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('PhoneField')}>
                 <Text style={styles.btntxt}>Register Now</Text>    
             </TouchableOpacity> 
@@ -38,11 +38,11 @@ const styles = StyleSheet.create({
 
       text:{
         color: "#0B0A0A",
-        fontSize: 24,
+        fontSize: 20,
         fontWeight: 700,
-        // width:294,
+        width:294,
         height: 29,
-        marginTop:30,
+        marginVertical:30,
         textAlign: 'center',
         fontFamily:'Lato', 
       },
@@ -54,34 +54,37 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#0B0A0A",
         fontFamily:'Lato',
-        marginTop:10,
         marginBottom: 10,
       },
       button:{
         width:320,
-        height: 55,
-        backgroundColor:"#2BAAD8",
+        height: 48,
+        backgroundColor:"#c56edb",
         borderRadius: 10,
         marginVertical: 10,
+        alignItems: 'center',
+    justifyContent: 'center',
       },
       btntxt:{
         color: "#FFFFFF",
         fontSize: 16,
         fontWeight: 700,
         textAlign: 'center',
-        // marginVertical: 10,
-        // fontFamily:'Lato',
-        marginVertical:18
+        marginVertical: 10,
+        fontFamily:'Lato',
+        alignItems: 'center',
+    justifyContent: 'center',
       },
       btn2:{
         width:320,
-        height: 55,
-        backgroundColor:"#213C67",
+        height: 48,
+        backgroundColor:"#7babd1",
         borderRadius: 10,
         marginVertical: 10,
-        alignContent:"center",
+        alignItems: 'center',
+    justifyContent: 'center',
       },
 
 });
 
-export default OnBoarding;
+export default OnBoarding2;

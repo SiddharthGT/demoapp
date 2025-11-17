@@ -1,54 +1,51 @@
 import React, { useState } from "react";
 import { NavigationProp } from "@react-navigation/native";
 import { View, Text, TouchableOpacity, Image, StyleSheet, TextInput, ActivityIndicator } from "react-native";
-import axios from "axios";
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 const PhoneField = ({ navigation }: { navigation: NavigationProp<any> }) => {
   const [phone, setPhone] = useState('');
-  const [signupError, setSignupError] = useState('');
+  const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [validationErrors, setValidationErrors] = useState<{ phone?: string; }>({});
+  const [validationErrors, setValidationErrors] = useState<{name?: string; phone?: string; password?: string; email?: string }>({});
   const validateInputs = () => {
-    const errors: { phone?: string } = {};
-
+    const errors: { name?: string; phone?: string; password?: string; email?: string } = {};
+    if (!name.trim()) {
+      errors.name = 'Name is required.';
+    }
     if (!phone.trim()) {
       errors.phone = 'Phone number is required.';
     } else if (phone.trim().length < 10) {
       errors.phone = 'Phone number must be at least 10 digits.';
     }
-
-    setValidationErrors(errors); // ← This updates the error message in the UI
+    if (!password.trim()) {
+      errors.password = 'Password is required.';
+    }
+    if (!email.trim()) {
+      errors.email = 'Email is required.';
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+      errors.email = 'Invalid email address.';
+    }
+    setValidationErrors(errors); 
 
     return Object.keys(errors).length === 0;
   };
   const handleRegister = async () => {
 
-    if (!validateInputs()) return;
-    setIsLoading(true);
+    
     try {
-      const response = await axios.post('http://192.168.10.4:8000/customer/register/', {
-        phone_number: phone,
-      })
-      if (response.status === 200) {
-        console.log('Phone number registered successfully');
-        console.log("response", response.data.data);
-        
-        navigation.navigate('OTPscreen2');
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'OTPscreen2', params: { phone } }],
-        });
-      }
+    if (!validateInputs()) return;
+    else{
+      navigation.navigate('Home')
+    }
+    setIsLoading(true);
+
     }
     catch (error: any) {
-      console.error('Signup error:', error);
-      setSignupError(
-        error.response?.status === 400
-          ? 'Details already exist.'
-          : 'Signup failed. Please try again.'
-      );
+      console.error('Registration error:', error);
     } finally {
       setIsLoading(false);
     }
@@ -58,11 +55,28 @@ const PhoneField = ({ navigation }: { navigation: NavigationProp<any> }) => {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.arrowbtn}>
-        <Image source={require('../../assets/images/arrowback.png')} style={styles.arrow} />
+      <TouchableOpacity style={styles.arrowbtn} onPress={() => navigation.goBack()}>
+       <Icon name="arrow-back" size={24} color="black" />
       </TouchableOpacity>
-      <Text style={styles.phonetxt1}>Phone Number</Text>
+      <Text style={styles.phonetxt1}>User Details</Text>
       <Text style={styles.subtxt}>This would be securely used to verify your identity.</Text>
+      <View style={styles.inputContainer}>
+        <Icon name="person" size={24} color="black" />
+        <TextInput
+          style={styles.input}
+          placeholder="Name"
+          keyboardType="default"
+          placeholderTextColor="#888"
+          maxLength={100}
+          value={name}
+          onChangeText={(text) => {
+            setName(text);
+            setError('');
+          }}
+        />
+
+      </View>
+      {validationErrors.name && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.name}</Text>}
       <View style={styles.inputContainer}>
         <Icon name="local-phone" size={24} color="black" />
         <TextInput
@@ -70,20 +84,49 @@ const PhoneField = ({ navigation }: { navigation: NavigationProp<any> }) => {
           placeholder="Input 11 digit Phone Number"
           keyboardType="phone-pad"
           placeholderTextColor="#888"
-          maxLength={11}
+          maxLength={10}
           value={phone}
           onChangeText={(text) => {
             setPhone(text);
             setError('');
           }}
         />
-        {/* <Image
-                      source={require('../../assets/images/Vector.png')}
-                      style={styles.icon}
-                    /> */}
 
       </View>
       {validationErrors.phone && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.phone}</Text>}
+      <View style={styles.inputContainer}>
+              <Icon name="mail" size={24} color="black" />
+              <TextInput
+                style={styles.input}
+                placeholder="Enter the email"
+                keyboardType="email-address"
+                placeholderTextColor="#888"
+                value={email}
+                onChangeText={text => {
+                  setEmail(text);
+                  setError('');
+                }}
+              />
+      
+            </View>
+      {validationErrors.email && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.email}</Text>}
+      <View style={styles.inputContainer}>
+              <Icon name="lock" size={24} color="black" />
+              <TextInput
+                style={styles.input}
+                placeholder="Enter the Password"
+                secureTextEntry
+                placeholderTextColor="#888"
+                value={password}
+                onChangeText={text => {
+                  setPassword(text);
+                  setError('');
+                }}
+              />
+      
+            </View>
+      {validationErrors.password && <Text style={{ color: 'red', textAlign: "center" }}>{validationErrors.password}</Text>}
+      
       {/* <Text style={styles.smalltxt}>Helper text for status and guidance</Text> */}
       <TouchableOpacity style={styles.btn2} onPress={handleRegister}>
         {isLoading ? <ActivityIndicator color='#fff' /> :
@@ -107,8 +150,8 @@ const styles = StyleSheet.create({
   },
   arrowbtn: {
     position: 'absolute',
-    top: 10,
-    left: 10,
+    marginTop: 20,
+    marginLeft: 15,
   },
   phonetxt1: {
     width: 162,

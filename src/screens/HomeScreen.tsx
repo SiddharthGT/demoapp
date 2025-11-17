@@ -1,234 +1,191 @@
-import React from "react";
-import { View, Text, TouchableOpacity, Image, StyleSheet, ImageBackground, ScrollView } from "react-native";
-import { NavigationProp, DrawerActions } from "@react-navigation/native";
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import DrawerNavigator from "../navigation/DrawerNavigator";
-import { useNavigation } from '@react-navigation/native';
+import React, { useState,useEffect, use } from "react";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import Swiper from "react-native-deck-swiper";
+import { addToAccepted,addToRejected } from "../Config/auth";
+import { NavigationProp } from "@react-navigation/native";
+import axios from "axios";
 
-const HomeScreen = () => {
-  const navigation = useNavigation<NavigationProp<any>>();
 
-  const openDrawer = () => {
-    const parent = navigation.getParent(); // this gets the Drawer navigator
-    parent?.dispatch(DrawerActions.openDrawer()); // dispatch openDrawer action
+interface User {
+  id: number;
+  firstName: string;
+  lastName: string;
+  age: number;
+  image: string;
+  address?: {
+    city: string;
+    country: string;
   };
+}
+
+const HomeScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
+  const [index, setIndex] = useState(0);
+  const [userdata, setUserdata] = useState<User[]>([]);
+
+  const fetchUserdata = async () => {
+    try {
+      const response = await axios.get("https://dummyjson.com/users");
+
+      if (response.status === 200) {
+        setUserdata(response.data.users);
+        console.log("User data fetched successfully:", response.data.users);
+      }
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUserdata();
+  }, []);
+
+  // const handleAccept = (cardIndex:any) => {
+  //   const user = userdata[cardIndex];
+  //   console.log("Accepted:", user.firstName);
+  // };
+
+  // const handleReject = (cardIndex:any) => {
+  //   const user = userdata[cardIndex];
+  //   console.log("Rejected:", user.firstName);
+  // };
+
   return (
     <View style={styles.container}>
-      {/* Header Section */}
-      <View style={styles.topT}>
-      <TouchableOpacity onPress={openDrawer}>
 
-          <Icon name="menu" size={26} color="black" />
-        </TouchableOpacity>
-        <Text style={styles.Hitext}>Hii, Ankush Vyas</Text>
-        <TouchableOpacity>
-          <Icon name="notifications-active" size={26} color="black" />
-        </TouchableOpacity>
+      <View style={styles.header}>
+        <Text style={styles.greet}>Hi, User</Text>
       </View>
 
-      {/* Scrollable Content */}
-      <ScrollView>
-        <Image source={require('../../assets/images/Banner.png')} style={styles.banner} />
+      <View style={{ alignItems: "center", marginBottom: 0 , padding:10, backgroundColor:"#c56edb", marginHorizontal:20, borderRadius:8}}>
+        <Text style={{ fontSize: 18, fontWeight: "600", color: "#FFFF", textAlign: "center" }}>Here are some Perfect matches for You</Text>
+      </View>
+      <View style={styles.swipeContainer}>
+        <Swiper
+          cards={userdata}
+          cardIndex={index}
+          onSwipedRight={(cardIndex) => addToAccepted(userdata[cardIndex])}
+          onSwipedLeft={(cardIndex) => addToRejected(userdata[cardIndex])}
+          stackSize={3}
+          stackSeparation={15}
+          backgroundColor="transparent"
+          verticalSwipe={false}
+          renderCard={(item) =>
+            item ? (
+              <View style={styles.card}>
+                <Image source={{ uri: item.image }} style={styles.image} />
 
-        {/* EMI Calculator & Running Loan */}
-        <View style={styles.wholebox}>
-          {["EMI Calculator", "Running Loan"].map((item, index) => (
-            <ImageBackground
-              key={index}
-              source={require('../../assets/images/Rectangle2.png')}
-              style={styles.rectangle2}
-            >
-              <Image
-                source={item === "EMI Calculator" ? require('../../assets/images/calc.png') : require('../../assets/images/loan.png')}
-                style={styles.boximg}
-              />
-              <Text style={styles.boxText}>{item}</Text>
-            </ImageBackground>
-          ))}
-        </View>
-
-        {/* Loan Details Sections */}
-        {["Personal Loan", "Business Loan", "STP Loan"].map((loanType, index) => (
-          <View style={styles.wholebox1} key={index}>
-            <View style={styles.rectangle3}>
-              <Text style={styles.boxtxt2}>{loanType}</Text>
-              <View style={styles.amountContainer}>
-                <Image source={require('../../assets/images/money.png')} style={styles.boximg1} />
-                <View style={styles.moneyTextContainer}>
-                  <View style={styles.amountRow}>
-                  <Icon name="currency-rupee" size={14} color="#1A1A1A" />
-                    <Text style={styles.money}>5,00,000</Text>
-                  </View>
-                  <Text style={styles.duration}>48 months</Text>
+                <View style={styles.infoBox}>
+                  <Text style={styles.name}>
+                    {item.firstName} {item.lastName}
+                  </Text>
+                  <Text style={styles.city}>{item.address?.city}</Text>
                 </View>
               </View>
-              <TouchableOpacity style={styles.boxbtn}>
-                <Text style={styles.applyText}>Apply</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ))}
-      </ScrollView>
+            ) : null
+          }
+        />
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>Swipe right to accept, left to reject</Text>
+        </View>
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-around", marginBottom: 30, zIndex: 10, elevation: 10 }}>
+
+          <TouchableOpacity style={styles.accepted} onPress={() => {
+             console.log("Button pressed");
+            navigation.navigate('Accepted')}}  >
+            <Text style={{fontSize:18, color:"#213C67", fontWeight:"600"}}>Accepted</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.rejected} onPress={() => navigation.navigate('Rejected')} >
+            <Text style={{fontSize:18, color:"#213C67", fontWeight:"600"}}>Rejected</Text>
+          </TouchableOpacity>
+      </View>
     </View>
   );
 };
 
+
+export default HomeScreen;
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
+  container: { flex: 1, backgroundColor: "#FFFFFF" },
 
-  /* Header Styles */
-  topT: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+  header: {
+    height: 60,
+    justifyContent: "center",
     paddingHorizontal: 20,
-    paddingTop: 10,
-    backgroundColor: "#fff",
   },
 
-  Hitext: {
+  greet: {
     fontSize: 22,
     fontWeight: "700",
     color: "#213C67",
-    marginRight:100
   },
 
-  notifyIcon: {
-    width: 30,
-    height: 30,
-    resizeMode: "contain",
-  },
-
-  /* Banner */
-  banner: {
-    width: 350,
-    height: 141,
-    resizeMode: "contain",
+  swipeContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 10,
     marginHorizontal: 20,
-    marginTop: 20,
   },
 
-  /* EMI Calculator & Running Loan Section */
-  wholebox: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: 300,
-    marginHorizontal: 25,
-    gap: 10,
-    marginTop: 20,
+  card: {
+    width: 320,
+    height: 460,
+    // backgroundColor: "#FFF",
+    // borderRadius: 20,
+    // overflow: "hidden",
+    // elevation: 1,
   },
 
-  rectangle2: {
-    width: 165,
-    height: 86,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 5,
-    overflow: "hidden",
+  image: {
+    width: "100%",
+    height: 370,
   },
 
-  boximg: {
-    width: 34,
-    height: 34,
-    resizeMode: "contain",
+  infoBox: {
+    padding: 15,
+    alignItems: "flex-start",
   },
 
-  boxText: {
-    color: "#ffffff",
-    fontSize: 14,
+  name: {
+    fontSize: 22,
     fontWeight: "700",
-    marginTop: 10,
   },
-
-  /* Loan Details Section */
-  wholebox1: {
-    alignItems: "center",
+  sub: {
+    fontSize: 16,
+    color: "#555",
+    marginTop: 5,
+  },
+  city: {
+    fontSize: 16,
+    color: "#213C67",
+    marginTop: 5,
+  },
+  footer: {
+    position: "absolute",
+    bottom: 30,
+  },
+  footerText: {
+    fontSize: 16,
+    color: "#888",
+  },
+  accepted:{
+    width: 120,
+    height: 40,
+    borderWidth: 1,
+    borderColor: "#213C67",
+    borderRadius: 8,
     justifyContent: "center",
-    marginVertical: 10,
-  },
-
-  rectangle3: {
-    width: 350,
-    height: 80,
-    borderRadius: 12,
-    marginHorizontal: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: "#FFFFFF40",
-    borderColor: "#979797",
-    borderWidth: 0.5,
-  },
-
-  boxtxt2: {
-    fontWeight: "700",
-    fontSize: 14,
-    position: "absolute",
-    top: 10,
-    left: 15,
-  },
-
-  amountContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginLeft: 20,
-  },
-
-  moneyTextContainer: {
-    flexDirection: "column",
-    marginLeft: -10,
-    marginTop: 10,
     alignItems: "center",
   },
-
-  amountRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-  },
-
-  boximg1: {
-    width: 26,
-    height: 24,
-    marginRight: 8,
-  },
-
-  boximg2: {
-    width: 12,
-    height: 14,
-    marginRight: 5,
-  },
-
-  money: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#1A1A1A",
-  },
-
-  duration: {
-    fontSize: 12,
-    color: "#666",
-    marginBottom: -2,
-  },
-
-  boxbtn: {
-    backgroundColor: "#1D3A70",
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    position: "absolute",
-    right: 20,
-    top: "50%",
-    transform: [{ translateY: -15 }],
-  },
-
-  applyText: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "600",
-  },
+  rejected:{
+    width: 120,
+    height: 40,
+    borderWidth: 1,
+    borderColor: "#213C67",
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+  }
 });
-
-export default HomeScreen;

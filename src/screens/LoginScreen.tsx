@@ -32,41 +32,27 @@ const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
   };
 
   const handleLogin = async () => {
-    
-    if (!validateInputs()) return;
+    console.log('Login button pressed');
+
+    // if (!validateInputs()) return 'valid'  ;
     setIsLoading(true);
     try {
-      const response = await axios.post(
-        'http://192.168.10.4:8000/login_password/',
-        {
-          phone_number: phone,
-          password: password,
-        },
-      );
-      if (response.status === 200) {
-        console.log('Login successful');
-        navigation.navigate('Home');
-        navigation.reset({
-          index: 0,
-          routes: [{name: 'Home'}],
-        });
-      }
-    }
-    catch (error: any) {
+     if (!validateInputs()) return;
+     navigation.reset({
+      index: 0,
+      routes: [{ name: 'Home' }],
+    });
+      // const response = await axios.post('http://
+    } catch (error) {
       console.error('Login error:', error);
-      setError(
-        error.response?.status === 400
-          ? 'Invalid phone number or password.'
-          : 'Login failed. Please try again.',
-      );
     } finally {
       setIsLoading(false);
     }
-  }
+  };
   return (
     <View style={styles.container}>
       <Image
-        source={require('../../assets/images/logo.png')}
+        source={require('../../assets/images/logo1.png')}
         style={styles.biglogo}
       />
       <View style={styles.inputContainer}>
@@ -76,7 +62,7 @@ const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
           placeholder="Enter the Phone Number"
           keyboardType="phone-pad"
           placeholderTextColor="#888"
-          maxLength={11}
+          maxLength={10}
           value={phone}
           onChangeText={text => {
             setPhone(text);
@@ -85,16 +71,11 @@ const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
         />
 
       </View>
-      {validationErrors?.phone_no && (
-        <Text style={{color: 'red', marginBottom: 10}}>
-          {validationErrors.phone_no}
-        </Text>
-      )}
       <View style={styles.inputContainer}>
-       <Icon name="lock" size={24} color="black" />
+        <Icon name="lock" size={24} color="black" />
         <TextInput
           style={styles.input}
-          placeholder="Your Password"
+          placeholder="Enter the Password"
           secureTextEntry
           placeholderTextColor="#888"
           value={password}
@@ -103,21 +84,23 @@ const LoginScreen = ({navigation}: {navigation: NavigationProp<any>}) => {
             setError('');
           }}
         />
+
       </View>
-      {validationErrors?.password && (
+
+      {validationErrors?.phone_no && (
         <Text style={{color: 'red', marginBottom: 10}}>
-          {validationErrors.password}
+          {validationErrors.phone_no}
         </Text>
       )}
-      <Text>Forgot Password?</Text>
+      
       <TouchableOpacity
         style={styles.button}
         onPress={handleLogin}>
         <Text style={styles.buttonText}>LOG IN</Text>
       </TouchableOpacity>
       <Text style={styles.subText}>
-        Don't have an account?{' '}
-        <Text onPress={() => navigation.navigate('Signup')}>Sign Up</Text>
+        Don't have an account?
+        <Text style={{color:"blue"}} onPress={() => navigation.navigate('Signup')}> Sign Up</Text>
       </Text>
     </View>
   );

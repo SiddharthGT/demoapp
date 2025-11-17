@@ -5,11 +5,11 @@ import { View, Text, TouchableOpacity, Image, StyleSheet } from "react-native";
 const OnBoarding2 = ({ navigation }: { navigation: NavigationProp<any> }) => {
     return(
         <View style={styles.container}>
-            <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
-            <Image source={require('../../assets/images/group2.png')} style={styles.logo}/>
+            {/* <Image source={require('../../assets/images/logo.png')} style={styles.logo} /> */}
+            {/* <Image source={require('../../assets/images/group2.png')} style={styles.logo}/> */}
 
-            <Text style={styles.text}>Easy Payment Online</Text> 
-            <Text style={styles.subtext}>Make your payment experience more better today. No additional admin fee</Text> 
+            <Text style={styles.text}>Welcome to My Dating app</Text> 
+            <Text style={styles.subtext}>Find your best soulmate here.</Text> 
             <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Login')}>
                 <Text style={styles.btntxt}>Register Now</Text>    
             </TouchableOpacity> 
